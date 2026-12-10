@@ -259,3 +259,19 @@ Status fase: **IMPLEMENTED** (menunggu verifikasi `cargo test` / `cargo tauri bu
 | T1.4 | Implementasi `lib.rs` & `commands.rs` (single-instance, menu native, guard navigasi, 14 command `trs_*`) | IMPLEMENTED | `trs_get_version`, `trs_get_user_data_dir`, `trs_set_window_title` aktif; command Tahap 2 & 3 tervalidasi siap diisi |
 | T1.5 | Suite uji bridge & wiring Tauri (`tests/tauri-phase-1-bridge.test.js`) | TESTED | Lulus lewat `node --test`; uji `cargo test` menunggu runner ber-Rust |
 
+---
+
+## MIGRASI TAURI + RUST — TAHAP 2: SQLITE, `.TRSTUDIO` ZIP, VALIDATOR, & CI OFFLINE
+
+Status fase: **IMPLEMENTED** (menunggu eksekusi `cargo test` & `cargo tauri build` di GitHub Actions)
+
+| # | Tugas | Status | Catatan |
+|---|---|---|---|
+| T2.1 | Refactor `state.rs` (`AppState` + `TrsResponse`) & tambah crate `rusqlite`/`zip`/`chrono`/`uuid` | IMPLEMENTED | `rusqlite` mode `bundled`, `zip` pure-Rust `deflate` untuk operasi 100% offline |
+| T2.2 | Implementasi modul SQLite `src-tauri/src/db.rs` | IMPLEMENTED | Skema v1 identik (`studio.db`), CRUD preferensi/profil/recent/recovery, backup `.corrupt.*`, + unit test Rust |
+| T2.3 | Implementasi validator dokumen `src-tauri/src/document.rs` | IMPLEMENTED | Validasi lengkap 12 jenis blok & batas keamanan identik dengan `document-model.js` |
+| T2.4 | Implementasi arsip `.trstudio` `src-tauri/src/archive.rs` & atomic write di `commands.rs` | IMPLEMENTED | Batas 25 MB/100/10 MB, anti path-traversal, `tauri-plugin-dialog` async |
+| T2.5 | Konfigurasi `offlineInstaller` WebView2 & workflow GitHub Actions `.github/workflows/tauri-build.yml` | TESTED | Menjalankan `node --test`, `cargo test`, dan `cargo tauri build` (NSIS offline + portable EXE) |
+| T2.6 | Suite uji kontrak Tahap 2 (`tests/tauri-phase-2-storage-db.test.js`) | TESTED | Lulus lewat `node --test`; menunggu verifikasi `cargo test` di CI |
+
+

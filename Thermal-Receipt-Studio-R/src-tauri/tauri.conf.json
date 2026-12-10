@@ -36,6 +36,9 @@
       "icons/icon.png"
     ],
     "windows": {
+      "webviewInstallMode": {
+        "type": "offlineInstaller"
+      },
       "nsis": {
         "installMode": "perUser",
         "displayLanguageSelector": false

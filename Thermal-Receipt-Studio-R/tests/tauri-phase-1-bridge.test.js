@@ -159,6 +159,6 @@ test('kerangka Tauri v2, konfigurasi keamanan, ikon, dan seluruh command handler
     'trs_clear_recovery_snapshot',
   ]) {
     assert.ok(libRs.includes(`commands::${cmd}`), `${cmd} harus terdaftar di invoke_handler`);
-    assert.ok(commandsRs.includes(`pub fn ${cmd}`), `${cmd} harus didefinisikan di commands.rs`);
+    assert.match(commandsRs, new RegExp(`pub (?:async )?fn ${cmd}\\b`), `${cmd} harus didefinisikan di commands.rs`);
   }
 });

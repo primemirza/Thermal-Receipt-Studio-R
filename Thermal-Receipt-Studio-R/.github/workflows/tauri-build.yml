@@ -1,0 +1,120 @@
+name: Tauri Rust CI & Windows Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test-js-and-rust:
+    name: Test JS & Rust (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect project directory
+        id: dir
+        shell: bash
+        run: |
+          if [ -d "Thermal-Receipt-Studio-R/src-tauri" ]; then
+            echo "path=Thermal-Receipt-Studio-R" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=." >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js 20 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Linux WebKitGTK deps (Ubuntu only)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "${{ steps.dir.outputs.path }}/src-tauri"
+
+      - name: Stage offline Tauri frontend assets
+        working-directory: ${{ steps.dir.outputs.path }}
+        run: node scripts/prepare-tauri-frontend.mjs
+
+      - name: Run Node.js unit & integration tests
+        working-directory: ${{ steps.dir.outputs.path }}
+        run: node --test tests/*.test.js
+
+      - name: Run Rust unit tests (cargo test)
+        working-directory: ${{ steps.dir.outputs.path }}/src-tauri
+        run: cargo test
+
+  build-windows:
+    name: Build Windows Offline Installer & Portable EXE
+    needs: test-js-and-rust
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect project directory
+        id: dir
+        shell: bash
+        run: |
+          if [ -d "Thermal-Receipt-Studio-R/src-tauri" ]; then
+            echo "path=Thermal-Receipt-Studio-R" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=." >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js 20 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "${{ steps.dir.outputs.path }}/src-tauri"
+
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+
+      - name: Stage offline Tauri frontend assets
+        working-directory: ${{ steps.dir.outputs.path }}
+        run: node scripts/prepare-tauri-frontend.mjs
+
+      - name: Build Tauri Windows release (NSIS offline + portable exe)
+        working-directory: ${{ steps.dir.outputs.path }}
+        run: cargo tauri build
+
+      - name: Collect release artifacts
+        shell: bash
+        run: |
+          mkdir -p release-artifacts
+          cp "${{ steps.dir.outputs.path }}/src-tauri/target/release/thermal-receipt-studio.exe" "release-artifacts/ThermalReceiptStudio-win-x64-portable.exe"
+          find "${{ steps.dir.outputs.path }}/src-tauri/target/release/bundle/nsis" -name "*.exe" -exec cp {} release-artifacts/ \;
+          ls -lh release-artifacts/
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThermalReceiptStudio-Tauri-Windows-x64
+          path: release-artifacts/*.exe
+          if-no-files-found: error

@@ -482,6 +482,27 @@ Status: **IMPLEMENTED** (unit test JS `node --test` lulus; kompilasi Rust `cargo
 - **`tests/tauri-phase-1-bridge.test.js`**: Menambahkan tes adaptor bridge Tauri, staging frontend, dan kelengkapan wiring Rust/Tauri.
 - **`.gitignore`**: Menambahkan ignore untuk `dist-frontend/`, `src-tauri/target/`, `src-tauri/gen/`, dan `node_modules/`.
 
+---
+
+## MIGRASI TAURI + RUST — TAHAP 2: SQLITE, `.TRSTUDIO` ZIP, VALIDATOR, & CI OFFLINE (2026-12-10)
+
+Status: **IMPLEMENTED** (seluruh tes JS `node --test` lulus; kompilasi & unit test Rust `cargo test` serta build Windows akan dijalankan oleh workflow GitHub Actions).
+
+### Refactor Pra-Tugas
+- Memisahkan `AppState` (`Mutex<Option<Database>>`) dan `TrsResponse<T>` ke `src-tauri/src/state.rs`.
+- Memastikan seluruh command dialog async (`trs_open_document`, `trs_save_document`) melepas lock database sebelum `.await` agar aman dari deadlock dan `Send`-safe.
+
+### Perubahan yang Dibuat
+- **`src-tauri/src/db.rs`**: Implementasi SQLite menggunakan `rusqlite` (`bundled`, tanpa DLL eksternal) pada `%APPDATA%/ThermalReceiptStudio/studio.db` dengan skema v1 identik (`preferences`, `printer_profiles`, `recent_files` maks 20, `recovery_snapshots`, `schema_migrations`) serta auto-backup `.corrupt.<ms>` + unit test Rust.
+- **`src-tauri/src/document.rs`**: Validator penuh skema dokumen v1 untuk ke-12 tipe blok (`text`, `paragraph`, `rule`, `spacer`, `item`, `total`, `table`, `columns`, `image`, `qrcode`, `barcode`, `section`, dan migrasi `dynamic`) dengan panjang string UTF-16 yang konsisten dengan JS.
+- **`src-tauri/src/archive.rs`**: Reader/writer arsip ZIP `.trstudio` berbasis crate `zip` (`deflate` murni Rust) dengan batas 25 MB arsip / 100 entri / 10 MB per entri, proteksi path-traversal, validasi manifest, dan checksum CRC32.
+- **`src-tauri/src/commands.rs` & `lib.rs`**: Menghubungkan dialog file native (`tauri-plugin-dialog`), penulisan atomik (`.tmp` + `fs::rename`), dan seluruh 9 command storage/database.
+- **Offline Build & GitHub Actions**:
+  - `src-tauri/tauri.conf.json`: Mengaktifkan `webviewInstallMode: { type: "offlineInstaller" }` untuk installer NSIS agar instalasi Windows berjalan 100% offline.
+  - `.github/workflows/tauri-build.yml` (di root workspace dan di `Thermal-Receipt-Studio-R/`): Menjalankan `node --test`, `cargo test` (Ubuntu & Windows), dan `cargo tauri build` pada `windows-latest` untuk menghasilkan NSIS installer offline & binary portable `.exe`.
+- **`tests/tauri-phase-2-storage-db.test.js`**: Menambahkan tes kontrak skema DB, batas keamanan ZIP, validator blok, wiring command Tahap 2, dan konfigurasi CI offline.
+
+
 
 
 
