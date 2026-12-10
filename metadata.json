@@ -1,0 +1,6 @@
+{
+  "name": "Thermal Receipt Studio",
+  "description": "Offline desktop designer for thermal receipt printing (58mm/80mm).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

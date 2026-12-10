@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: asset: http://asset.localhost https://asset.localhost; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thermal Receipt Studio</title>
+  <link rel="icon" type="image/png" href="./thermal_receipt_studio.png" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <nav class="toolbar" aria-label="Toolbar utama">
+    <div class="tool-section toolbar-paper-zoom" aria-label="Kertas dan zoom">
+      <span class="tool-label">Kertas / Zoom</span>
+      <div class="tool-group">
+        <div class="segmented" role="group" aria-label="Lebar kertas">
+          <button type="button" class="segment is-active" data-paper="58" aria-pressed="true">58 mm</button>
+          <button type="button" class="segment" data-paper="80" aria-pressed="false">80 mm</button>
+        </div>
+        <button type="button" class="icon-button" id="zoom-out" aria-label="Perkecil area kerja dan preview" title="Perkecil area kerja dan preview"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <output id="zoom-value" class="zoom-value" aria-live="polite">100%</output>
+        <button type="button" class="icon-button" id="zoom-in" aria-label="Perbesar area kerja dan preview" title="Perbesar area kerja dan preview"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+        <button type="button" class="icon-button" id="zoom-fit" aria-label="Reset zoom area kerja dan preview" title="Reset zoom area kerja dan preview"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+      </div>
+    </div>
+    <div class="tool-section" aria-label="Dokumen"><span class="tool-label">Dokumen</span><div class="tool-group">
+      <button type="button" class="icon-button" id="new-document-button" title="Dokumen baru" aria-label="Dokumen baru"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6"/><path d="M9 14h6"/></svg></button>
+      <button type="button" class="icon-button" id="open-document-button" title="Buka dokumen" aria-label="Buka dokumen"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2"/><path d="M3 9h18l-2 10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+      <button type="button" class="icon-button" id="save-document-button" title="Simpan (Ctrl+S)" aria-label="Simpan dokumen"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></button>
+      <button type="button" class="icon-button" id="save-as-document-button" title="Simpan sebagai" aria-label="Simpan sebagai"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M12 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10l4 4v4"/><path d="M14 3v5h5"/><path d="m15 18 5-5 2 2-5 5-3 1z"/></svg></button>
+    </div></div>
+    <div class="tool-section" aria-label="Riwayat"><span class="tool-label">Riwayat</span><div class="tool-group">
+      <button type="button" class="icon-button" id="undo-button" disabled title="Urungkan (Ctrl+Z)" aria-label="Urungkan"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6l-3 2"/></svg></button>
+      <button type="button" class="icon-button" id="redo-button" disabled title="Ulangi (Ctrl+Y)" aria-label="Ulangi"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 15-6l3 2"/></svg></button>
+    </div></div>
+    <div class="tool-section toolbar-align-group" aria-label="Perataan teks">
+      <span class="tool-label">Perataan</span>
+      <div class="tool-group" role="group" aria-label="Perataan teks terpilih">
+        <button type="button" class="icon-button align-button" id="align-left-button" data-text-align="left" aria-pressed="false" title="Rata kiri (Ctrl+Shift+L)" aria-label="Rata kiri">
+          <svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M4 5h16M4 9h10M4 13h16M4 17h10M4 21h16"/></svg>
+        </button>
+        <button type="button" class="icon-button align-button" id="align-center-button" data-text-align="center" aria-pressed="false" title="Rata tengah (Ctrl+Shift+E)" aria-label="Rata tengah">
+          <svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M4 5h16M7 9h10M4 13h16M7 17h10M4 21h16"/></svg>
+        </button>
+        <button type="button" class="icon-button align-button" id="align-right-button" data-text-align="right" aria-pressed="false" title="Rata kanan (Ctrl+Shift+R)" aria-label="Rata kanan">
+          <svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M4 5h16M10 9h10M4 13h16M10 17h10M4 21h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="tool-section" aria-label="Sisipkan objek"><span class="tool-label">Sisipkan</span>
+      <div class="insert-subsections">
+        <div class="tool-subsection" aria-label="Teks"><span class="tool-label">Teks</span><div class="tool-group">
+          <button type="button" class="icon-button" id="add-text-button" title="Sisipkan teks" aria-label="Sisipkan teks"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></button><button type="button" class="icon-button" id="add-paragraph-button" title="Sisipkan paragraf (Enter untuk baris baru)" aria-label="Sisipkan paragraf"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M13 4a4 4 0 0 1 0 8H7v8"/><path d="M7 4h10"/></svg></button><button type="button" class="icon-button" id="add-item-button" title="Sisipkan item dan harga" aria-label="Sisipkan item dan harga"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2z"/><path d="M8 8h8M8 12h5M8 16h8"/></svg></button>
+        </div></div>
+        <div class="tool-subsection" aria-label="Layout"><span class="tool-label">Layout</span><div class="tool-group">
+          <button type="button" class="icon-button" id="add-rule-button" title="Sisipkan garis" aria-label="Sisipkan garis"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M3 12h18"/></svg></button><button type="button" class="icon-button" id="add-spacer-button" title="Sisipkan jarak kosong" aria-label="Sisipkan jarak kosong"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m7 8 5-5 5 5"/><path d="m7 16 5 5 5-5"/></svg></button><button type="button" class="icon-button" id="add-table-button" title="Sisipkan tabel" aria-label="Sisipkan tabel"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></button><button type="button" class="icon-button" id="add-columns-button" title="Sisipkan kolom teks" aria-label="Sisipkan kolom teks"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16M15 4v16"/></svg></button><button type="button" class="icon-button" id="add-section-button" title="Sisipkan section" aria-label="Sisipkan section"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></button>
+        </div></div>
+        <div class="tool-subsection" aria-label="Media dan kode"><span class="tool-label">Media/kode</span><div class="tool-group">
+          <button type="button" class="icon-button" id="add-image-button" title="Sisipkan gambar" aria-label="Sisipkan gambar"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button><button type="button" class="icon-button" id="add-qr-button" title="Sisipkan QR code" aria-label="Sisipkan QR code"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v2M17 20h4M20 18v3"/></svg></button><button type="button" class="icon-button" id="add-barcode-button" title="Sisipkan barcode" aria-label="Sisipkan barcode"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M3 5v14M6 5v14M10 5v14M12 5v14M15 5v14M19 5v14M21 5v14"/></svg></button>
+          <input type="file" id="image-file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </div></div>
+      </div>
+    </div>
+    <div class="tool-section toolbar-global-layout" aria-label="Layout global"><span class="tool-label">Halaman</span><button type="button" class="icon-button" id="global-layout-button" title="Atur margin global" aria-label="Atur margin global"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8M8 17h8M7 10v4M17 10v4"/></svg></button></div>
+    <div class="toolbar-spacer"></div>
+    <div class="tool-section toolbar-print-section" aria-label="Cetak">
+      <span class="tool-label">Cetak</span>
+      <div class="tool-group">
+        <button type="button" class="icon-button" id="layout-lock-button" aria-pressed="false" title="Kunci layout (layout terkunci: tidak bisa ubah properti/drag, teks masih bisa diedit)" aria-label="Kunci layout"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+        <select id="toolbar-printer-device" class="toolbar-printer-select" title="Pilih printer" aria-label="Pilih printer"><option value="">Memuat printer…</option></select>
+        <button type="button" class="icon-button" id="printer-button" title="Cetak struk" aria-label="Cetak struk"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+      </div>
+    </div>
+    <button type="button" class="icon-button" id="toggle-guides" aria-pressed="false" title="Tampilkan/sembunyikan panduan" aria-label="Tampilkan/sembunyikan panduan"><svg aria-hidden="true" class="toolbar-icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M8 3v5M13 3v3M18 3v5M3 8h5M3 13h3M3 18h5"/></svg></button>
+  </nav>
+
+  <div class="tab-bar" id="tab-bar" role="tablist" aria-label="Dokumen terbuka">
+    <!-- tabs dirender oleh JS -->
+    <button type="button" class="tab-new-btn" id="tab-new-btn" title="Tab baru (Ctrl+T)" aria-label="Buka tab baru">+</button>
+  </div>
+
+  <main class="workspace">
+    <section class="panel inspector-panel" aria-label="Properti elemen">
+      <div class="panel-heading">
+        <div><h2>Properti elemen</h2><p class="hint">Format dan tata letak elemen terpilih</p></div>
+      </div>
+      <div class="inspector inspector-scroll" id="block-inspector">
+        <div class="inspector-heading"><strong>Properti terpilih</strong><span id="selected-block-label">Pilih elemen di kanvas</span></div>
+        <label for="block-text-input">Teks / isi</label><input id="block-text-input" type="text" disabled placeholder="Pilih elemen untuk mengedit isi" />
+        <label for="block-price-input">Harga item<input id="block-price-input" type="number" min="0" step="1" disabled placeholder="0" /></label>
+        <div class="inspector-fields">
+          <label for="block-size-input">Ukuran teks<select id="block-size-input" disabled><option value="small">Kecil</option><option value="normal">Normal</option><option value="large">Besar</option><option value="double">Dobel</option></select></label>
+          <label class="inspector-check" for="block-bold-input"><input id="block-bold-input" type="checkbox" disabled /> Tebal</label>
+        </div>        <div class="inspector-fields text-style-fields">
+          <label class="inspector-check" for="block-italic-input"><input id="block-italic-input" type="checkbox" disabled /> Miring</label>
+          <label class="inspector-check" for="block-underline-input"><input id="block-underline-input" type="checkbox" disabled /> Garis bawah</label>
+          <label class="inspector-check" for="block-double-height-input"><input id="block-double-height-input" type="checkbox" disabled /> Tinggi ganda</label>
+        </div>        <div class="inspector-fields">
+          <label for="block-total-amount">Nilai total<input id="block-total-amount" type="number" min="0" max="1000000000" step="1" disabled placeholder="0" /></label>
+          <label for="block-rule-character">Karakter garis<input id="block-rule-character" type="text" maxlength="1" disabled value="-" /></label>
+        </div>
+        <label for="block-image-alt">Deskripsi gambar<input id="block-image-alt" type="text" maxlength="200" disabled placeholder="Teks alternatif gambar" /></label>
+        <div class="inspector-fields" id="table-layout-fields" hidden>
+          <label class="inspector-check" for="block-table-header"><input id="block-table-header" type="checkbox" disabled /> Tampilkan header</label>
+          <label class="inspector-check" for="block-table-wrap"><input id="block-table-wrap" type="checkbox" disabled checked /> Wrap teks sel <span id="cell-wrap-info" class="cell-info-hint">(klik cell)</span></label>
+          <label for="block-table-width">Lebar tabel (%)<input id="block-table-width" type="number" min="20" max="100" step="1" disabled value="100" /></label>
+          <label for="block-table-padding">Padding sel (px)<input id="block-table-padding" type="number" min="0" max="20" step="1" disabled value="0" /></label>
+        </div>
+        <div id="columns-layout-fields" hidden>
+          <div class="inspector-fields">
+            <label for="block-columns-width">Lebar kolom (%)<input id="block-columns-width" type="number" min="20" max="100" step="1" disabled value="100" /></label>
+            <label for="block-columns-padding">Padding kolom (px)<input id="block-columns-padding" type="number" min="0" max="30" step="1" disabled value="4" /></label>
+          </div>
+          <div class="inspector-fields">
+            <label for="block-columns-gap">Jarak kolom (px)<input id="block-columns-gap" type="number" min="0" max="30" step="1" disabled value="0" /></label>
+            <label for="block-columns-border">Border kolom<select id="block-columns-border" disabled><option value="none">Tanpa border</option><option value="vertical">Pemisah vertikal</option><option value="all">Semua sisi</option></select></label>
+          </div>
+          <label for="block-column-widths">Lebar tiap kolom (%)<input id="block-column-widths" type="text" disabled placeholder="Contoh: 50, 50" /></label>
+        </div>
+        <div id="section-layout-fields" hidden>
+          <label for="block-section-name">Nama section<input id="block-section-name" type="text" maxlength="200" disabled placeholder="Section baru" /></label>
+          <label for="block-section-child-count">Jumlah elemen<input id="block-section-child-count" type="number" disabled value="0" /></label>
+        </div>
+        <div id="block-spacing-fields" class="block-spacing-fields" hidden>
+          <div class="spacing-heading">Margin (px)</div>
+          <div class="spacing-grid">
+            <label for="block-margin-top">Atas<input id="block-margin-top" type="number" min="0" max="60" disabled value="0" /></label>
+            <label for="block-margin-right">Kanan<input id="block-margin-right" type="number" min="0" max="60" disabled value="0" /></label>
+            <label for="block-margin-bottom">Bawah<input id="block-margin-bottom" type="number" min="0" max="60" disabled value="0" /></label>
+            <label for="block-margin-left">Kiri<input id="block-margin-left" type="number" min="0" max="60" disabled value="0" /></label>
+          </div>
+          <div class="spacing-heading">Padding (px)</div>
+          <div class="spacing-grid">
+            <label for="block-padding-top">Atas<input id="block-padding-top" type="number" min="0" max="60" disabled value="0" /></label>
+            <label for="block-padding-right">Kanan<input id="block-padding-right" type="number" min="0" max="60" disabled value="0" /></label>
+            <label for="block-padding-bottom">Bawah<input id="block-padding-bottom" type="number" min="0" max="60" disabled value="0" /></label>
+            <label for="block-padding-left">Kiri<input id="block-padding-left" type="number" min="0" max="60" disabled value="0" /></label>
+          </div>
+        </div>
+        <div id="table-structure-actions" class="table-structure-actions" hidden>
+          <span class="tool-label">Struktur tabel</span>
+          <div class="table-action-group">
+            <button type="button" class="text-button btn-with-icon" id="table-add-row"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>+ Baris</span></button>
+            <button type="button" class="text-button btn-with-icon" id="table-remove-row"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span>− Baris</span></button>
+            <button type="button" class="text-button btn-with-icon" id="table-add-column"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>+ Kolom</span></button>
+            <button type="button" class="text-button btn-with-icon" id="table-remove-column"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span>− Kolom</span></button>
+          </div>
+        </div>
+        <div class="inspector-fields">
+          <label for="block-spacer-height">Tinggi spacer (baris)<input id="block-spacer-height" type="number" min="1" max="20" step="1" disabled /></label>
+          <label for="block-image-width">Lebar objek (px)<input id="block-image-width" type="number" min="1" max="512" step="1" disabled /></label>
+        </div>
+        <div class="inspector-fields">
+          <label for="block-rule-style">Gaya garis<select id="block-rule-style" disabled><option value="solid">Solid</option><option value="dashed">Putus-putus</option><option value="double">Ganda</option></select></label>
+          <label for="block-table-border">Border tabel<select id="block-table-border" disabled><option value="all">Semua sisi</option><option value="horizontal">Horizontal</option><option value="vertical">Vertikal</option><option value="none">Tanpa border</option></select></label>
+        </div>
+        <p class="inspector-help">Edit teks langsung pada kanvas. Pilih blok untuk mengatur properti. Tarik pemisah kolom tabel untuk mengubah lebar. Tekan Del untuk menghapus blok terpilih.</p>
+      </div>
+      <div class="panel-footnote"><span class="status-dot"></span> Pengaturan berlaku pada elemen terpilih</div>
+    </section>
+
+    <section class="panel editor-panel" aria-label="Editor struk">
+      <div class="panel-heading">
+        <div><h2>Editor</h2><p class="hint">Susunan contoh struk</p></div>
+        <span class="panel-count" id="element-count">5 elemen</span>
+      </div>
+      <div class="editor-surface" id="editor-surface">
+        <div class="canvas-ruler"><span>DESAIN STRUK</span><span id="canvas-width-label">58 mm</span></div>
+        <div class="design-paper" id="design-paper" data-paper="58">
+          <div class="design-block center"><span class="block-type">TEKS</span><strong>WARUNG CONTOH</strong></div>
+          <div class="design-block"><span class="block-type">GARIS</span><span class="design-rule"></span></div>
+          <div class="design-block"><span class="block-type">ITEM</span><span>Teh hangat</span><span class="block-price">Rp 5.000</span></div>
+          <div class="design-block"><span class="block-type">ITEM</span><span>Nasi goreng</span><span class="block-price">Rp 15.000</span></div>
+          <div class="design-block"><span class="block-type">TOTAL</span><strong>Total</strong><strong class="block-price">Rp 20.000</strong></div>
+          <div class="design-block center muted-block"><span class="block-type">TEKS</span><span>Terima kasih!</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel preview-panel" aria-label="Preview struk">
+      <div class="panel-heading">
+        <div><h2>Preview</h2><p class="hint">Hasil render untuk kertas thermal</p></div>
+        <div class="preview-heading-actions"><span class="paper-chip" id="paper-chip">58 mm</span></div>
+      </div>
+      <div class="preview-stage" id="preview-stage">
+        <div class="preview-ruler"><span>PREVIEW CETAK</span><span id="preview-dimensions">58 mm · 32 kolom</span></div>
+        <div class="receipt-viewport" id="receipt-viewport">
+          <article class="receipt-preview" id="receipt-preview" aria-label="Preview hasil struk">
+            <div class="receipt-line center"><b>WARUNG CONTOH</b></div>
+            <div class="receipt-line rule">--------------------------------</div>
+            <div class="receipt-line"><span>Teh hangat</span><span class="right">Rp 5.000</span></div>
+            <div class="receipt-line"><span>Nasi goreng</span><span class="right">Rp 15.000</span></div>
+            <div class="receipt-line rule">--------------------------------</div>
+            <div class="receipt-line"><b>Total</b><b class="right">Rp 20.000</b></div>
+            <div class="receipt-line center receipt-thanks">Terima kasih!</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="table-dialog" class="table-dialog">
+    <form id="table-dialog-form" method="dialog">
+      <h2>Sisipkan tabel</h2>
+      <p>Tentukan struktur tabel sebelum disisipkan ke kanvas.</p>
+      <div class="table-dialog-fields">
+        <label for="table-columns-count">Jumlah kolom<input id="table-columns-count" type="number" min="1" max="6" value="3" required /></label>
+        <label for="table-rows-count">Jumlah baris<input id="table-rows-count" type="number" min="1" max="50" value="2" required /></label>
+      </div>
+      <label for="table-insert-border">Border awal<select id="table-insert-border"><option value="all">Semua sisi</option><option value="horizontal">Horizontal</option><option value="vertical">Vertikal</option><option value="none">Tanpa border</option></select></label>
+      <label class="inspector-check" for="table-insert-header"><input id="table-insert-header" type="checkbox" /> Gunakan baris pertama sebagai header</label>
+      <div class="table-dialog-actions"><button type="button" id="table-dialog-cancel" class="text-button btn-with-icon"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Batal</span></button><button type="submit" class="text-button primary-action btn-with-icon"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M9 4v16"/></svg><span>Sisipkan tabel</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="columns-dialog" class="table-dialog">
+    <form id="columns-dialog-form" method="dialog">
+      <h2>Sisipkan kolom teks</h2>
+      <p>Pilih jumlah kolom. Isi setiap kolom dapat diedit langsung setelah disisipkan.</p>
+      <label for="columns-count">Jumlah kolom<select id="columns-count"><option value="2">2 kolom</option><option value="3">3 kolom</option><option value="4">4 kolom</option></select></label>
+      <div class="table-dialog-actions"><button type="button" id="columns-dialog-cancel" class="text-button btn-with-icon"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Batal</span></button><button type="submit" class="text-button primary-action btn-with-icon"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16M15 4v16"/></svg><span>Sisipkan kolom</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="global-layout-dialog" class="table-dialog">
+    <form id="global-layout-form" method="dialog">
+      <h2>Margin global</h2>
+      <p>Atur jarak isi struk dari keempat sisi. Nilai ini diterapkan ke seluruh preview dan konten cetak.</p>
+      <div class="global-margin-grid">
+        <label for="global-margin-top">Atas (px)<input id="global-margin-top" type="number" min="0" max="60" value="0" /></label>
+        <label for="global-margin-right">Kanan (px)<input id="global-margin-right" type="number" min="0" max="60" value="0" /></label>
+        <label for="global-margin-bottom">Bawah (px)<input id="global-margin-bottom" type="number" min="0" max="60" value="0" /></label>
+        <label for="global-margin-left">Kiri (px)<input id="global-margin-left" type="number" min="0" max="60" value="0" /></label>
+      </div>
+      <div class="table-dialog-actions"><button type="button" id="global-layout-cancel" class="text-button btn-with-icon"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Batal</span></button><button type="submit" class="text-button primary-action btn-with-icon"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span>Terapkan</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="recovery-dialog" class="table-dialog">
+    <form id="recovery-dialog-form" method="dialog">
+      <h2>Pulihkan dokumen</h2>
+      <p id="recovery-dialog-message">Ditemukan dokumen yang belum disimpan dari sesi sebelumnya. Apakah Anda ingin memulihkannya?</p>
+      <div class="recovery-meta" id="recovery-meta"></div>
+      <div class="table-dialog-actions">
+        <button type="button" id="recovery-discard" class="text-button btn-with-icon"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Abaikan &amp; mulai baru</span></button>
+        <button type="button" id="recovery-restore" class="text-button primary-action btn-with-icon"><svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Pulihkan dokumen</span></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="block-context-menu" class="block-context-menu" role="menu" hidden>
+    <button type="button" role="menuitem" data-context-action="insert-text" data-lock-hidden>Sisipkan teks setelah ini</button>
+    <button type="button" role="menuitem" data-context-action="insert-paragraph" data-lock-hidden>Sisipkan paragraf setelah ini</button>
+    <button type="button" role="menuitem" data-context-action="insert-section" data-lock-hidden>Sisipkan section setelah ini</button>
+    <button type="button" role="menuitem" data-context-action="duplicate">Duplikat elemen</button>
+    <button type="button" role="menuitem" data-context-action="move-up" data-lock-hidden>Pindah ke atas</button>
+    <button type="button" role="menuitem" data-context-action="move-down" data-lock-hidden>Pindah ke bawah</button>
+    <button type="button" role="menuitem" data-context-action="delete">Hapus elemen (Del)</button>
+  </div>
+
+  <footer class="statusbar">
+    <span class="status-left"><span class="status-dot"></span><span id="status-text" role="status" aria-live="polite">Siap · bekerja offline</span></span>
+    <span id="status-version" class="status-version">v1.0.0</span>
+  </footer>
+
+  <script src="./vendor/qrcode.js"></script>
+  <script src="./vendor/qrcode_UTF8.js"></script>
+  <script src="./vendor/JsBarcode.all.min.js"></script>
+  <script type="module" src="./trs-bridge.js"></script>
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>
