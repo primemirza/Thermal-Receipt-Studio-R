@@ -1,7 +1,12 @@
-node_modules/
-build/
-dist/
-coverage/
+/node_modules/
+/build/
+/dist/
+/coverage/
+/Thermal-Receipt-Studio-R/node_modules/
+/Thermal-Receipt-Studio-R/dist/
+/Thermal-Receipt-Studio-R/dist-frontend/
+/Thermal-Receipt-Studio-R/src-tauri/target/
+/Thermal-Receipt-Studio-R/src-tauri/gen/
 .DS_Store
 *.log
 .env*

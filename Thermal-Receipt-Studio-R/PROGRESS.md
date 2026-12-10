@@ -501,6 +501,10 @@ Status: **IMPLEMENTED** (seluruh tes JS `node --test` lulus; kompilasi & unit te
   - `src-tauri/tauri.conf.json`: Mengaktifkan `webviewInstallMode: { type: "offlineInstaller" }` untuk installer NSIS agar instalasi Windows berjalan 100% offline.
   - `.github/workflows/tauri-build.yml` (di root workspace dan di `Thermal-Receipt-Studio-R/`): Menjalankan `node --test`, `cargo test` (Ubuntu & Windows), dan `cargo tauri build` pada `windows-latest` untuk menghasilkan NSIS installer offline & binary portable `.exe`.
 - **`tests/tauri-phase-2-storage-db.test.js`**: Menambahkan tes kontrak skema DB, batas keamanan ZIP, validator blok, wiring command Tahap 2, dan konfigurasi CI offline.
+- **Perbaikan CI GitHub Actions (pasca-run awal):**
+  - Menaikkan `node-version` ke `"22"` pada `tauri-build.yml` agar modul bawaan `node:sqlite` tersedia di Ubuntu & Windows.
+  - Menambahkan `shell: bash` pada langkah `node scripts/prepare-tauri-frontend.mjs` dan `node --test tests/*.test.js` agar ekspansi glob `tests/*.test.js` berjalan konsisten di Windows runner.
+  - Memperbaiki `.gitignore` di root workspace (`/build/` berjangkar root, bukan `build/` global) agar `Thermal-Receipt-Studio-R/build/icon.ico` ikut ter-push ke GitHub dan lolos `tests/config.test.js`.
 
 
 

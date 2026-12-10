@@ -70,10 +70,20 @@ test('src-tauri/src/commands.rs mengimplementasikan seluruh command storage & DB
 test('GitHub Actions workflow Tauri tersedia untuk test JS+Rust dan build Windows offline', () => {
   const workflowRel = '.github/workflows/tauri-build.yml';
   assert.ok(fs.existsSync(path.join(root, workflowRel)), 'workflow di subfolder repo ada');
-  assert.ok(fs.existsSync(path.join(root, '..', workflowRel)), 'workflow di root workspace GitHub ada');
+  const rootWorkflow = path.join(root, '..', workflowRel);
+  if (fs.existsSync(rootWorkflow)) {
+    assert.equal(fs.readFileSync(rootWorkflow, 'utf8'), read(workflowRel), 'workflow root dan subfolder harus identik');
+  }
   const yml = read(workflowRel);
-  assert.match(yml, /node --test tests\/\*\.test\.js/);
+  assert.match(yml, /node-version:\s*"22"/, 'Node.js 22 diperlukan oleh node:sqlite');
+  assert.match(yml, /shell:\s*bash[\s\S]*node --test tests\/\*\.test\.js/, 'node --test harus memakai shell bash agar glob bekerja di Windows');
   assert.match(yml, /cargo test/);
   assert.match(yml, /cargo tauri build/);
   assert.match(yml, /windows-latest/);
+
+  const rootGitignorePath = path.join(root, '..', '.gitignore');
+  if (fs.existsSync(rootGitignorePath)) {
+    const rootIgnore = fs.readFileSync(rootGitignorePath, 'utf8');
+    assert.doesNotMatch(rootIgnore, /^build\/$/m, '.gitignore root tidak boleh mengabaikan Thermal-Receipt-Studio-R/build/');
+  }
 });

@@ -31,13 +31,14 @@ jobs:
             echo "path=." >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Setup Node.js 20 LTS
+      - name: Setup Node.js 22 LTS
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install Linux WebKitGTK deps (Ubuntu only)
         if: runner.os == 'Linux'
+        shell: bash
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
@@ -52,14 +53,17 @@ jobs:
 
       - name: Stage offline Tauri frontend assets
         working-directory: ${{ steps.dir.outputs.path }}
+        shell: bash
         run: node scripts/prepare-tauri-frontend.mjs
 
       - name: Run Node.js unit & integration tests
         working-directory: ${{ steps.dir.outputs.path }}
+        shell: bash
         run: node --test tests/*.test.js
 
       - name: Run Rust unit tests (cargo test)
         working-directory: ${{ steps.dir.outputs.path }}/src-tauri
+        shell: bash
         run: cargo test
 
   build-windows:
@@ -80,10 +84,10 @@ jobs:
             echo "path=." >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Setup Node.js 20 LTS
+      - name: Setup Node.js 22 LTS
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Setup Rust stable toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -94,14 +98,17 @@ jobs:
           workspaces: "${{ steps.dir.outputs.path }}/src-tauri"
 
       - name: Install Tauri CLI
+        shell: bash
         run: cargo install tauri-cli --version "^2" --locked
 
       - name: Stage offline Tauri frontend assets
         working-directory: ${{ steps.dir.outputs.path }}
+        shell: bash
         run: node scripts/prepare-tauri-frontend.mjs
 
       - name: Build Tauri Windows release (NSIS offline + portable exe)
         working-directory: ${{ steps.dir.outputs.path }}
+        shell: bash
         run: cargo tauri build
 
       - name: Collect release artifacts

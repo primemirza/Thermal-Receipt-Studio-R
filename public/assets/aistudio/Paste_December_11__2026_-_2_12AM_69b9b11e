@@ -1,0 +1,392 @@
+2026-12-10T19:08:24.0332828Z Current runner version: '2.338.2'
+2026-12-10T19:08:24.0353545Z ##[group]Runner Image Provisioner
+2026-12-10T19:08:24.0354172Z Hosted Compute Agent
+2026-12-10T19:08:24.0354591Z Version: 20261111.635
+2026-12-10T19:08:24.0355074Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T19:08:24.0355612Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T19:08:24.0356123Z Worker ID: {9a548078-8074-42bd-854c-5f4f40c0c603}
+2026-12-10T19:08:24.0356659Z Region: centralus
+2026-12-10T19:08:24.0357073Z Cloud: Azure
+2026-12-10T19:08:24.0357537Z ##[endgroup]
+2026-12-10T19:08:24.0358483Z ##[group]Operating System
+2026-12-10T19:08:24.0358955Z Microsoft Windows Server 2025
+2026-12-10T19:08:24.0359428Z 10.0.26100
+2026-12-10T19:08:24.0359809Z Datacenter
+2026-12-10T19:08:24.0360200Z ##[endgroup]
+2026-12-10T19:08:24.0360593Z ##[group]Runner Image
+2026-12-10T19:08:24.0361207Z Image: windows-2025-vs2026
+2026-12-10T19:08:24.0361683Z Version: 20261129.326.1
+2026-12-10T19:08:24.0363043Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-10T19:08:24.0364314Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-10T19:08:24.0365038Z ##[endgroup]
+2026-12-10T19:08:24.0365962Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T19:08:24.0367464Z Contents: read
+2026-12-10T19:08:24.0367907Z Metadata: read
+2026-12-10T19:08:24.0368314Z Packages: read
+2026-12-10T19:08:24.0368725Z ##[endgroup]
+2026-12-10T19:08:24.0370293Z Secret source: Actions
+2026-12-10T19:08:24.0370991Z Cache mode: write
+2026-12-10T19:08:24.0371507Z Prepare workflow directory
+2026-12-10T19:08:24.0666565Z Prepare all required actions
+2026-12-10T19:08:24.0724095Z Getting action download info
+2026-12-10T19:08:24.4408740Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T19:08:24.5400041Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T19:08:24.6709625Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-10T19:08:24.8481903Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+2026-12-10T19:08:25.4982684Z Complete job name: Test JS & Rust (windows-latest)
+2026-12-10T19:08:25.6343575Z ##[group]Run actions/checkout@v4
+2026-12-10T19:08:25.6344449Z with:
+2026-12-10T19:08:25.6344889Z   repository: primemirza/Thermal-Receipt-Studio-R
+2026-12-10T19:08:25.6350729Z   token: ***
+2026-12-10T19:08:25.6351081Z   ssh-strict: true
+2026-12-10T19:08:25.6351437Z   ssh-user: git
+2026-12-10T19:08:25.6351803Z   persist-credentials: true
+2026-12-10T19:08:25.6352223Z   clean: true
+2026-12-10T19:08:25.6352593Z   sparse-checkout-cone-mode: true
+2026-12-10T19:08:25.6353059Z   fetch-depth: 1
+2026-12-10T19:08:25.6353418Z   fetch-tags: false
+2026-12-10T19:08:25.6353804Z   show-progress: true
+2026-12-10T19:08:25.6354189Z   lfs: false
+2026-12-10T19:08:25.6354510Z   submodules: false
+2026-12-10T19:08:25.6354874Z   set-safe-directory: true
+2026-12-10T19:08:25.6355297Z   allow-unsafe-pr-checkout: false
+2026-12-10T19:08:25.6355960Z ##[endgroup]
+2026-12-10T19:08:25.7558863Z Syncing repository: primemirza/Thermal-Receipt-Studio-R
+2026-12-10T19:08:25.7560622Z ##[group]Getting Git version info
+2026-12-10T19:08:25.7561389Z Working directory is 'D:\a\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R'
+2026-12-10T19:08:25.8094110Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-10T19:08:26.1442398Z git version 2.56.1.windows.1
+2026-12-10T19:08:26.1485152Z ##[endgroup]
+2026-12-10T19:08:26.1500307Z Temporarily overriding HOME='D:\a\_temp\ee10d3ea-6293-4887-8ea3-4185e6d65339' before making global git config changes
+2026-12-10T19:08:26.1501799Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T19:08:26.1508930Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R
+2026-12-10T19:08:26.2106658Z Deleting the contents of 'D:\a\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R'
+2026-12-10T19:08:26.2111248Z ##[group]Initializing the repository
+2026-12-10T19:08:26.2118684Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R
+2026-12-10T19:08:26.2870695Z Initialized empty Git repository in D:/a/Thermal-Receipt-Studio-R/Thermal-Receipt-Studio-R/.git/
+2026-12-10T19:08:26.2911048Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/primemirza/Thermal-Receipt-Studio-R
+2026-12-10T19:08:26.3531486Z ##[endgroup]
+2026-12-10T19:08:26.3532846Z ##[group]Disabling automatic garbage collection
+2026-12-10T19:08:26.3538500Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-10T19:08:26.3852202Z ##[endgroup]
+2026-12-10T19:08:26.3853858Z ##[group]Setting up auth
+2026-12-10T19:08:26.3861799Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T19:08:26.4161333Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-10T19:08:27.7190008Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T19:08:27.7491719Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-10T19:08:28.2299321Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T19:08:28.2610352Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-10T19:08:28.7019635Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-10T19:08:28.7325181Z ##[endgroup]
+2026-12-10T19:08:28.7326233Z ##[group]Fetching the repository
+2026-12-10T19:08:28.7338249Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +89736d49106a95213f8b936d8f1ea830d516b83a:refs/remotes/origin/main
+2026-12-10T19:08:31.2561469Z From https://github.com/primemirza/Thermal-Receipt-Studio-R
+2026-12-10T19:08:31.2562265Z  * [new ref]         89736d49106a95213f8b936d8f1ea830d516b83a -> origin/main
+2026-12-10T19:08:31.2667401Z ##[endgroup]
+2026-12-10T19:08:31.2667895Z ##[group]Determining the checkout info
+2026-12-10T19:08:31.2668353Z ##[endgroup]
+2026-12-10T19:08:31.2668778Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-10T19:08:31.2937606Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-10T19:08:31.3224548Z ##[group]Checking out the ref
+2026-12-10T19:08:31.3231136Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-10T19:08:31.4040788Z Switched to a new branch 'main'
+2026-12-10T19:08:31.4051704Z branch 'main' set up to track 'origin/main'.
+2026-12-10T19:08:31.4089134Z ##[endgroup]
+2026-12-10T19:08:31.4408443Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-10T19:08:31.4673947Z 89736d49106a95213f8b936d8f1ea830d516b83a
+2026-12-10T19:08:31.5022096Z ##[group]Run if [ -d "Thermal-Receipt-Studio-R/src-tauri" ]; then
+2026-12-10T19:08:31.5022582Z [36;1mif [ -d "Thermal-Receipt-Studio-R/src-tauri" ]; then[0m
+2026-12-10T19:08:31.5022931Z [36;1m  echo "path=Thermal-Receipt-Studio-R" >> "$GITHUB_OUTPUT"[0m
+2026-12-10T19:08:31.5023204Z [36;1melse[0m
+2026-12-10T19:08:31.5023389Z [36;1m  echo "path=." >> "$GITHUB_OUTPUT"[0m
+2026-12-10T19:08:31.5024142Z [36;1mfi[0m
+2026-12-10T19:08:31.5037952Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:31.5038312Z ##[endgroup]
+2026-12-10T19:08:31.6904266Z ##[group]Run actions/setup-node@v4
+2026-12-10T19:08:31.6904555Z with:
+2026-12-10T19:08:31.6904723Z   node-version: 20
+2026-12-10T19:08:31.6904891Z   always-auth: false
+2026-12-10T19:08:31.6905324Z   check-latest: false
+2026-12-10T19:08:31.6907589Z   token: ***
+2026-12-10T19:08:31.6907752Z ##[endgroup]
+2026-12-10T19:08:31.8441630Z Attempting to download 20...
+2026-12-10T19:08:31.8585410Z (node:6840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T19:08:32.6253657Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T19:08:32.6285828Z Acquiring 20.20.2 - x64 from https://github.com/actions/node-versions/releases/download/20.20.2-23521894959/node-20.20.2-win32-x64.7z
+2026-12-10T19:08:33.1193993Z Extracting ...
+2026-12-10T19:08:34.8627349Z Adding to the cache ...
+2026-12-10T19:08:37.5769122Z ##[group]Environment details
+2026-12-10T19:08:38.4534193Z node: v20.20.2
+2026-12-10T19:08:38.4534490Z npm: 10.8.2
+2026-12-10T19:08:38.4534638Z yarn: 1.22.22
+2026-12-10T19:08:38.4535628Z ##[endgroup]
+2026-12-10T19:08:38.4904112Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-10T19:08:38.4904382Z with:
+2026-12-10T19:08:38.4904548Z   toolchain: stable
+2026-12-10T19:08:38.4904712Z ##[endgroup]
+2026-12-10T19:08:38.4957479Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-10T19:08:38.5075711Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-10T19:08:38.5075958Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-10T19:08:38.5076359Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-10T19:08:38.5076784Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-10T19:08:38.5077022Z [36;1m  exit 1[0m
+2026-12-10T19:08:38.5077275Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-10T19:08:38.5077583Z [36;1m  if [[ Windows == macOS ]]; then[0m
+2026-12-10T19:08:38.5078025Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-10T19:08:38.5078398Z [36;1m  else[0m
+2026-12-10T19:08:38.5078704Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-10T19:08:38.5079053Z [36;1m  fi[0m
+2026-12-10T19:08:38.5079276Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-10T19:08:38.5079666Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-10T19:08:38.5080013Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-10T19:08:38.5080397Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-10T19:08:38.5080754Z [36;1melse[0m
+2026-12-10T19:08:38.5080905Z [36;1m  delimiter=EOF[0m
+2026-12-10T19:08:38.5081136Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-10T19:08:38.5081511Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-10T19:08:38.5081819Z [36;1mfi[0m
+2026-12-10T19:08:38.5094353Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:38.5094661Z env:
+2026-12-10T19:08:38.5094809Z   toolchain: stable
+2026-12-10T19:08:38.5094966Z ##[endgroup]
+2026-12-10T19:08:38.5425902Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=46]
+2026-12-10T19:08:38.5427987Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-10T19:08:38.5546970Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV
+2026-12-10T19:08:38.5547361Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV[0m
+2026-12-10T19:08:38.5557633Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:38.5557951Z ##[endgroup]
+2026-12-10T19:08:38.5877980Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=44]
+2026-12-10T19:08:38.5879848Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-10T19:08:38.5887142Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-10T19:08:38.5888793Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-10T19:08:38.5988494Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-10T19:08:38.5988775Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-10T19:08:38.5989362Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://win.rustup.rs/x86_64 --output 'D:\a\_temp\rustup-init.exe'[0m
+2026-12-10T19:08:38.5989993Z [36;1m  'D:\a\_temp\rustup-init.exe' --default-toolchain none --no-modify-path -y[0m
+2026-12-10T19:08:38.5991753Z [36;1m  echo "$CARGO_HOME\bin" >> $GITHUB_PATH[0m
+2026-12-10T19:08:38.5992003Z [36;1mfi[0m
+2026-12-10T19:08:38.6002619Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:38.6002913Z env:
+2026-12-10T19:08:38.6003071Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:38.6003268Z ##[endgroup]
+2026-12-10T19:08:38.6427233Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=success;conclusion=success;duration_ms=53]
+2026-12-10T19:08:38.6439291Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-10T19:08:38.6542684Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-10T19:08:38.6543212Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-10T19:08:38.6543532Z [36;1mflags=()[0m
+2026-12-10T19:08:38.6543755Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-10T19:08:38.6544068Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-10T19:08:38.6544441Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-10T19:08:38.6544755Z [36;1mlog=$(mktemp)[0m
+2026-12-10T19:08:38.6544931Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-10T19:08:38.6545130Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-10T19:08:38.6545551Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-10T19:08:38.6545961Z [36;1m    break[0m
+2026-12-10T19:08:38.6546115Z [36;1m  else[0m
+2026-12-10T19:08:38.6546269Z [36;1m    status=$?[0m
+2026-12-10T19:08:38.6546424Z [36;1m  fi[0m
+2026-12-10T19:08:38.6546643Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-10T19:08:38.6547050Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-10T19:08:38.6547388Z [36;1m    exit "$status"[0m
+2026-12-10T19:08:38.6547554Z [36;1m  fi[0m
+2026-12-10T19:08:38.6547817Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-10T19:08:38.6548124Z [36;1m  sleep 30[0m
+2026-12-10T19:08:38.6548279Z [36;1mdone[0m
+2026-12-10T19:08:38.6559631Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:38.6559925Z env:
+2026-12-10T19:08:38.6560093Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:38.6560292Z   toolchain: stable
+2026-12-10T19:08:38.6560608Z   targets: 
+2026-12-10T19:08:38.6560744Z   components: 
+2026-12-10T19:08:38.6560898Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-10T19:08:38.6561077Z ##[endgroup]
+2026-12-10T19:08:42.5321254Z info: syncing channel updates for stable-x86_64-pc-windows-msvc
+2026-12-10T19:08:43.0054382Z 
+2026-12-10T19:08:43.0529890Z   stable-x86_64-pc-windows-msvc unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-10T19:08:43.0530310Z 
+2026-12-10T19:08:43.1000414Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=4456]
+2026-12-10T19:08:43.1007603Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-10T19:08:43.1115608Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-10T19:08:43.1115921Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-10T19:08:43.1126657Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:43.1126959Z env:
+2026-12-10T19:08:43.1127141Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:43.1127347Z   toolchain: stable
+2026-12-10T19:08:43.1127506Z ##[endgroup]
+2026-12-10T19:08:43.1664155Z info: using existing install for stable-x86_64-pc-windows-msvc
+2026-12-10T19:08:43.1740451Z info: default toolchain set to stable-x86_64-pc-windows-msvc
+2026-12-10T19:08:43.1741439Z 
+2026-12-10T19:08:43.1906817Z   stable-x86_64-pc-windows-msvc unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-10T19:08:43.1907117Z 
+2026-12-10T19:08:43.1970906Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=96]
+2026-12-10T19:08:43.1974154Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-10T19:08:43.2067550Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-10T19:08:43.2068200Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-10T19:08:43.2068718Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-10T19:08:43.2069095Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-10T19:08:43.2079517Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:43.2079834Z env:
+2026-12-10T19:08:43.2079997Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:43.2080197Z   toolchain: stable
+2026-12-10T19:08:43.2080349Z ##[endgroup]
+2026-12-10T19:08:44.0015518Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=804]
+2026-12-10T19:08:44.0017834Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-10T19:08:44.0111852Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-10T19:08:44.0112150Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-10T19:08:44.0112412Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-10T19:08:44.0112626Z [36;1mfi[0m
+2026-12-10T19:08:44.0122129Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:44.0122422Z env:
+2026-12-10T19:08:44.0122580Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:44.0122794Z ##[endgroup]
+2026-12-10T19:08:44.0433617Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=41]
+2026-12-10T19:08:44.0435414Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-10T19:08:44.0530301Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-10T19:08:44.0530714Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-10T19:08:44.0531051Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-10T19:08:44.0531335Z [36;1mfi[0m
+2026-12-10T19:08:44.0554590Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:44.0555604Z env:
+2026-12-10T19:08:44.0555769Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:44.0555981Z   CARGO_INCREMENTAL: 0
+2026-12-10T19:08:44.0556140Z ##[endgroup]
+2026-12-10T19:08:44.0861446Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=42]
+2026-12-10T19:08:44.0864501Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-10T19:08:44.0960958Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-10T19:08:44.0961365Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-10T19:08:44.0961864Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-10T19:08:44.0962382Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-10T19:08:44.0962775Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-10T19:08:44.0963147Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-10T19:08:44.0963529Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-10T19:08:44.0964060Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-10T19:08:44.0964408Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-10T19:08:44.0964662Z [36;1m  fi[0m
+2026-12-10T19:08:44.0964807Z [36;1mfi[0m
+2026-12-10T19:08:44.0974384Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:44.0974678Z env:
+2026-12-10T19:08:44.0974836Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:44.0975043Z   CARGO_INCREMENTAL: 0
+2026-12-10T19:08:44.0975208Z   CARGO_TERM_COLOR: always
+2026-12-10T19:08:44.0975441Z   toolchain: stable
+2026-12-10T19:08:44.0975673Z ##[endgroup]
+2026-12-10T19:08:44.2457727Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=159]
+2026-12-10T19:08:44.2461389Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-10T19:08:44.2561412Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-10T19:08:44.2561973Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-10T19:08:44.2562662Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-10T19:08:44.2563029Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-10T19:08:44.2563266Z [36;1mfi[0m
+2026-12-10T19:08:44.2574082Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:44.2574383Z env:
+2026-12-10T19:08:44.2574545Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:44.2574770Z   CARGO_INCREMENTAL: 0
+2026-12-10T19:08:44.2574935Z   CARGO_TERM_COLOR: always
+2026-12-10T19:08:44.2575104Z   toolchain: stable
+2026-12-10T19:08:44.2575252Z ##[endgroup]
+2026-12-10T19:08:44.3711608Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=124]
+2026-12-10T19:08:44.3716568Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-10T19:08:44.3813473Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-10T19:08:44.3813795Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-10T19:08:44.3824196Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-10T19:08:44.3824555Z env:
+2026-12-10T19:08:44.3824736Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:44.3824978Z   CARGO_INCREMENTAL: 0
+2026-12-10T19:08:44.3825162Z   CARGO_TERM_COLOR: always
+2026-12-10T19:08:44.3825359Z   toolchain: stable
+2026-12-10T19:08:44.3825677Z ##[endgroup]
+2026-12-10T19:08:44.4473429Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-10T19:08:44.4473866Z binary: rustc
+2026-12-10T19:08:44.4474247Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-10T19:08:44.4474637Z commit-date: 2026-11-25
+2026-12-10T19:08:44.4474946Z host: x86_64-pc-windows-msvc
+2026-12-10T19:08:44.4475260Z release: 1.100.1
+2026-12-10T19:08:44.4475519Z LLVM version: 23.1.5
+2026-12-10T19:08:44.4584447Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=86]
+2026-12-10T19:08:44.4741473Z ##[group]Run Swatinem/rust-cache@v2
+2026-12-10T19:08:44.4741729Z with:
+2026-12-10T19:08:44.4741918Z   workspaces: Thermal-Receipt-Studio-R/src-tauri
+2026-12-10T19:08:44.4742146Z   prefix-key: v0-rust
+2026-12-10T19:08:44.4742310Z   add-job-id-key: true
+2026-12-10T19:08:44.4742557Z   add-rust-environment-hash-key: true
+2026-12-10T19:08:44.4742878Z   cache-targets: true
+2026-12-10T19:08:44.4743040Z   cache-all-crates: false
+2026-12-10T19:08:44.4743238Z   cache-workspace-crates: false
+2026-12-10T19:08:44.4743419Z   save-if: true
+2026-12-10T19:08:44.4743713Z   cache-provider: github
+2026-12-10T19:08:44.4743882Z   cache-bin: true
+2026-12-10T19:08:44.4744031Z   lookup-only: false
+2026-12-10T19:08:44.4744183Z   cmd-format: {0}
+2026-12-10T19:08:44.4744322Z env:
+2026-12-10T19:08:44.4744479Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:44.4744681Z   CARGO_INCREMENTAL: 0
+2026-12-10T19:08:44.4744850Z   CARGO_TERM_COLOR: always
+2026-12-10T19:08:44.4745034Z ##[endgroup]
+2026-12-10T19:08:49.5273258Z ##[group]Cache Configuration
+2026-12-10T19:08:49.5273771Z Cache Provider:
+2026-12-10T19:08:49.5274035Z     github
+2026-12-10T19:08:49.5274247Z Workspaces:
+2026-12-10T19:08:49.5274769Z     D:\a\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R\src-tauri
+2026-12-10T19:08:49.5275528Z Cache Paths:
+2026-12-10T19:08:49.5275854Z     C:\Users\runneradmin\.cargo\bin
+2026-12-10T19:08:49.5276234Z     C:\Users\runneradmin\.cargo\.crates.toml
+2026-12-10T19:08:49.5276556Z     C:\Users\runneradmin\.cargo\.crates2.json
+2026-12-10T19:08:49.5276876Z     C:\Users\runneradmin\.cargo\registry
+2026-12-10T19:08:49.5277180Z     C:\Users\runneradmin\.cargo\git
+2026-12-10T19:08:49.5277748Z     D:\a\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R\src-tauri\target
+2026-12-10T19:08:49.5278274Z Restore Key:
+2026-12-10T19:08:49.5278554Z     v0-rust-test-js-and-rust-Windows_NT-x64-40524fec
+2026-12-10T19:08:49.5278864Z Cache Key:
+2026-12-10T19:08:49.5279259Z     v0-rust-test-js-and-rust-Windows_NT-x64-40524fec-1aa51709
+2026-12-10T19:08:49.5279613Z .. Prefix:
+2026-12-10T19:08:49.5279873Z   - v0-rust-test-js-and-rust-Windows_NT-x64
+2026-12-10T19:08:49.5280259Z .. Environment considered:
+2026-12-10T19:08:49.5280557Z   - Rust Versions:
+2026-12-10T19:08:49.5280942Z     - 1.100.1 x86_64-pc-windows-msvc 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-10T19:08:49.5281627Z   - CARGO_HOME
+2026-12-10T19:08:49.5281856Z   - CARGO_INCREMENTAL
+2026-12-10T19:08:49.5282099Z   - CARGO_TERM_COLOR
+2026-12-10T19:08:49.5282368Z .. Lockfiles considered:
+2026-12-10T19:08:49.5282978Z   - D:\a\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R\src-tauri\Cargo.toml
+2026-12-10T19:08:49.5283750Z ##[endgroup]
+2026-12-10T19:08:49.5283879Z 
+2026-12-10T19:08:49.5283997Z ... Restoring cache ...
+2026-12-10T19:08:49.7645207Z No cache found.
+2026-12-10T19:08:49.7869335Z ##[group]Run node scripts/prepare-tauri-frontend.mjs
+2026-12-10T19:08:49.7869709Z [36;1mnode scripts/prepare-tauri-frontend.mjs[0m
+2026-12-10T19:08:49.8436697Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-10T19:08:49.8436986Z env:
+2026-12-10T19:08:49.8437160Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:49.8437370Z   CARGO_INCREMENTAL: 0
+2026-12-10T19:08:49.8437538Z   CARGO_TERM_COLOR: always
+2026-12-10T19:08:49.8438041Z   CACHE_ON_FAILURE: false
+2026-12-10T19:08:49.8438454Z ##[endgroup]
+2026-12-10T19:08:50.2353337Z Prepared Tauri frontend assets in: dist-frontend
+2026-12-10T19:08:50.3912580Z ##[group]Run node --test tests/*.test.js
+2026-12-10T19:08:50.3912888Z [36;1mnode --test tests/*.test.js[0m
+2026-12-10T19:08:50.3972741Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-10T19:08:50.3973025Z env:
+2026-12-10T19:08:50.3973195Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-10T19:08:50.3973473Z   CARGO_INCREMENTAL: 0
+2026-12-10T19:08:50.3973649Z   CARGO_TERM_COLOR: always
+2026-12-10T19:08:50.3973824Z   CACHE_ON_FAILURE: false
+2026-12-10T19:08:50.3974006Z ##[endgroup]
+2026-12-10T19:08:50.6871459Z Could not find 'D:\a\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R\tests\*.test.js'
+2026-12-10T19:08:50.7760502Z ##[error]Process completed with exit code 1.
+2026-12-10T19:08:50.7963944Z Post job cleanup.
+2026-12-10T19:08:50.9678083Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-10T19:08:51.0036734Z git version 2.56.1.windows.1
+2026-12-10T19:08:51.0099549Z Temporarily overriding HOME='D:\a\_temp\b9966b08-b2d2-41c7-8166-428b4b577a86' before making global git config changes
+2026-12-10T19:08:51.0102224Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T19:08:51.0111079Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Thermal-Receipt-Studio-R\Thermal-Receipt-Studio-R
+2026-12-10T19:08:51.0502927Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T19:08:51.0826473Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-10T19:08:51.5964512Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T19:08:51.6227597Z http.https://github.com/.extraheader
+2026-12-10T19:08:51.6267752Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T19:08:51.6570144Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-10T19:08:52.1065258Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T19:08:52.1393996Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-10T19:08:52.6868061Z Cleaning up orphan processes
+2026-12-10T19:08:52.7383953Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
